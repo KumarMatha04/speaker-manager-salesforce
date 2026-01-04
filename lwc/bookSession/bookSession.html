@@ -1,0 +1,33 @@
+<template>
+  <lightning-card title="Book Session">
+        <template if:true={speakerId}>
+            <p class="slds-p-around_small">
+                <strong>Speaker Selected</strong>
+            </p>
+
+            <lightning-input
+                type="date"
+                label="Session Date"
+                min={minDate}
+                onchange={handleDateChange}>
+            </lightning-input>
+
+            <lightning-combobox
+    label="Select Session"
+    options={sessionOptions}
+    onchange={handleSessionChange}>
+</lightning-combobox>
+
+            <lightning-button
+                label="Create Assignment"
+                variant="brand"
+                disabled={disableButton}
+                onclick={handleCreate}>
+            </lightning-button>
+        </template>
+
+        <template if:false={speakerId}>
+            <p class="slds-p-around_small">Select a speaker</p>
+        </template>
+    </lightning-card>   
+</template>

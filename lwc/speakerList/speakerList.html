@@ -1,0 +1,15 @@
+<template>
+<template if:true={speakers.length}>
+    <lightning-datatable
+        key-field="Id"
+        data={speakers}
+        columns={columns}
+        onrowaction={handleRowAction}>
+    </lightning-datatable>
+</template>
+<template if:true={hasSearched}>
+ <template if:false={speakers.length}>
+    <p class="slds-p-around_small">No speakers found</p>
+ </template>
+ </template>
+ </template>
